@@ -26,7 +26,6 @@ This project is an end-to-end machine learning pipeline that predicts **medical 
 - 🕸️ Web UI with interactive HTML templates for prediction and EDA visualization.
 - 🧪 Includes notebooks for experimentation and model selection.
 
----
 
 ## 📁 Project Structure
 
@@ -79,7 +78,7 @@ GEMINI_API_KEY=your_api_key_here
 
 This project is licensed under the MIT License. See the LICENSE file for more information.
 
-⸻
+
 
 ## 🤝 Contributing
 
