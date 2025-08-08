@@ -1,0 +1,1 @@
+MODEL_SAVED_FILE_PATH = './artifacts/insurance_classifier.pkl'

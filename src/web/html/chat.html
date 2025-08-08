@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insurance Data AI Query</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; background-color: #f0f2f5; margin: 0;">
+
+  <nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: #1a202c; color: #fff; border-radius: 0.5rem;">
+    <div style="font-size: 1.5rem; font-weight: bold;">Insurance AI Tools</div>
+    <ul style="display: flex; list-style: none; margin: 0; padding: 0;">
+      <li style="margin-left: 2rem;"><a href="{{ url_for('index') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Overview</a></li>
+      <li style="margin-left: 2rem;"><a href="{{ url_for('predict') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Prediction</a></li>
+      <li style="margin-left: 2rem;"><a href="{{ url_for('query_page') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Chat</a></li>
+    </ul>
+  </nav>
+
+  <div style="max-width: 800px; margin: 50px auto; padding: 30px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); text-align: center;">
+    <h2>Ask your data-analytics question here</h2>
+    <textarea id="question" placeholder="e.g., What is the average age?" style="width: 100%; height: 100px; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; resize: vertical; font-family: inherit; font-size: 16px;"></textarea>
+    <button onclick="askQuestion()" style="padding: 12px 24px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; background-color: #3182ce; color: #fff; transition: background-color 0.3s;">Submit</button>
+
+    <div id="response" style="margin-top: 30px; text-align: left;">
+      <h3 style="color: #4a5568; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; margin-top: 25px;">Generated Code:</h3>
+      <pre id="code" style="background-color: #f7fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', Courier, monospace; font-size: 14px; color: #4a5568;">The generated code will appear here.</pre>
+      <h3 style="color: #4a5568; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; margin-top: 25px;">Output:</h3>
+      <pre id="output" style="background-color: #f7fafc; padding: 15px; border-radius: 6px; border: 1px solid #e2e8f0; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', Courier, monospace; font-size: 14px; color: #4a5568;">The output of the code will appear here.</pre>
+    </div>
+  </div>
+
+  <footer style="width: 100%; text-align: center; padding: 20px 0; margin-top: 50px;  color: black">
+    <p>&copy; 2025 All rights reserved</p>
+  </footer>
+
+  <script>
+    function askQuestion() {
+      const question = document.getElementById("question").value;
+      const codeOutput = document.getElementById("code");
+      const outputOutput = document.getElementById("output");
+
+      codeOutput.textContent = "Generating code...";
+      outputOutput.textContent = "Executing code...";
+
+      fetch("/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ question: question }),
+      })
+      .then(response => response.json())
+      .then(data => {
+        codeOutput.textContent = data.code;
+        outputOutput.textContent = data.output;
+      })
+      .catch(error => {
+        codeOutput.textContent = "Error during request.";
+        outputOutput.textContent = "Error: " + error;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Overview</title>
+</head>
+<body style="font-family: sans-serif; background-color: #f0f2f5;">
+
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: #1a202c; color: #fff; border-radius: 0.5rem;">
+  <div style="font-size: 1.5rem; font-weight: bold;">Insurance AI Tools</div>
+  <ul style="display: flex; list-style: none; margin: 0; padding: 0;">
+    <li style="margin-left: 2rem;"><a href="{{ url_for('index') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Overview</a></li>
+    <li style="margin-left: 2rem;"><a href="{{ url_for('predict') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Prediction</a></li>
+    <li style="margin-left: 2rem;"><a href="{{ url_for('query_page') }}" style="color: #fff; text-decoration: none; font-weight: 500;">Chat</a></li>
+  </ul>
+</nav>
+
+<div style="max-width: 1200px; margin: 20px auto; padding: 20px;">
+  <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 20px;">Overview</h1>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <div style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+      <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">Dataset Statistics</h3>
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid #ddd;"><th>Number of Variables</th><td>{{ stats.num_variables }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th>Number of Rows</th><td>{{ stats.num_rows }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th style="color: #e74c3c; font-weight: bold;">Missing Cells</th><td style="color: #e74c3c; font-weight: bold;">{{ stats.missing_cells }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th style="color: #e74c3c; font-weight: bold;">Missing Cells (%)</th><td style="color: #e74c3c; font-weight: bold;">{{ stats.missing_percent }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th>Duplicate Rows</th><td>{{ stats.duplicate_rows }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th>Duplicate Rows (%)</th><td>{{ stats.duplicate_percent }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th>Total Size in Memory</th><td>{{ stats.total_memory }}</td></tr>
+        <tr style="border-bottom: 1px solid #ddd;"><th>Average Row Size in Memory</th><td>{{ stats.avg_row_memory }}</td></tr>
+        <tr>
+          <th>Variable Types</th>
+          <td>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              {% for key, val in stats.type_counts.items() %}
+                <li style="padding: 2px 0;">{{ key }}: {{ val }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+      <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">Dataset Insights</h3>
+      {% for page in pages %}
+      <div class="page-box{% if loop.first %} active-page{% endif %}" id="page-{{ loop.index }}">
+        <table style="width: 100%; border-collapse: collapse;">
+          {% for row in page %}
+          <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 8px 0;"><span style="font-weight: bold; color: #333;">{{ row.desc }}</span></td>
+            <td style="padding: 8px 0;">
+              {% if row.tag == 'Uniform' %}
+                <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #3498db;">{{ row.tag }}</span>
+              {% elif row.tag == 'Missing' %}
+                <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #e74c3c;">{{ row.tag }}</span>
+              {% elif row.tag == 'Skewed' %}
+                <span style="display-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #f39c12;">{{ row.tag }}</span>
+              {% elif row.tag == 'High Cardinality' %}
+                <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #2ecc71;">{{ row.tag }}</span>
+              {% elif row.tag == 'Constant Length' %}
+                <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #9b59b6;">{{ row.tag }}</span>
+              {% else %}
+                <span style="display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; text-transform: uppercase; background-color: #7f8c8d;">{{ row.tag }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+      {% endfor %}
+
+      
+    </div>
+  </div>
+</div>
+
+<footer style="text-align:center; margin-top: 30px;">
+  <p>&copy; 2025 All rights reserved</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
